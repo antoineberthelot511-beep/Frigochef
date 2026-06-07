@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import IngredientInput from './components/IngredientInput'
 import IngredientList from './components/IngredientList'
+import BarcodeScanner from './components/BarcodeScanner'
 import RecipeGrid from './components/RecipeGrid'
 import RecipeDetail from './components/RecipeDetail'
 import { findRecipesByIngredients } from './services/mealdb'
@@ -92,6 +93,11 @@ export default function App() {
           <h2>Mon frigo</h2>
 
           <IngredientInput
+            onAdd={addIngredient}
+            existingIngredients={ingredients}
+          />
+
+          <BarcodeScanner
             onAdd={addIngredient}
             existingIngredients={ingredients}
           />

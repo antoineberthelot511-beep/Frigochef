@@ -567,6 +567,153 @@ a:hover { color: var(--orange-dark); }
 .youtube-link:hover { opacity: 0.85; color: #fff; }
 
 /* ============================================================
+   SCAN CODE-BARRES
+   ============================================================ */
+
+/* Bouton déclencheur */
+.scan-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  background: #fff;
+  color: var(--gray-700);
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s;
+  margin-bottom: 0.75rem;
+}
+
+.scan-btn:hover {
+  border-color: var(--orange);
+  color: var(--orange-dark);
+}
+
+/* Overlay plein écran */
+.scanner-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 200;
+  animation: fadeIn 0.2s ease;
+}
+
+/* Panneau centré */
+.scanner-panel {
+  background: #fff;
+  width: 100%;
+  max-width: 480px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 1.5rem 1.25rem 2rem;
+  position: relative;
+  animation: slideUp 0.25s ease;
+}
+
+@media (min-width: 540px) {
+  .scanner-overlay { align-items: center; padding: 1rem; }
+  .scanner-panel { border-radius: var(--radius); }
+}
+
+.scanner-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--gray-200);
+  border: none;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.25rem;
+  line-height: 2rem;
+  text-align: center;
+  color: var(--gray-700);
+  transition: background 0.15s, color 0.15s;
+}
+
+.scanner-close:hover { background: var(--gray-200); color: var(--red); }
+
+.scanner-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--orange-dark);
+  margin-bottom: 1rem;
+  padding-right: 2rem;
+}
+
+.scanner-hint {
+  font-size: 0.88rem;
+  color: var(--gray-500);
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+/* Zone de scan : on laisse html5-qrcode gérer l'intérieur */
+.scanner-viewport {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+}
+
+/* Messages d'état */
+.scanner-msg {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  margin-top: 0.5rem;
+}
+
+.scanner-msg--success {
+  background: #dcfce7;
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+.scanner-msg--error {
+  background: #fee2e2;
+  color: var(--red);
+}
+
+.scanner-msg--warn {
+  background: #fef9c3;
+  color: #92400e;
+}
+
+/* Chargement */
+.scanner-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 0;
+  color: var(--gray-500);
+  font-size: 0.95rem;
+}
+
+/* Bouton secondaire retry */
+.scan-retry-btn {
+  margin-top: 0.85rem;
+  padding: 0.5rem 1.2rem;
+  background: none;
+  border: 2px solid var(--orange);
+  color: var(--orange-dark);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+
+.scan-retry-btn:hover {
+  background: var(--orange);
+  color: #fff;
+}
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 
